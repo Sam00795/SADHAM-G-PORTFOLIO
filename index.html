@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sadham — UI/UX Designer and Graphic Designer.">
-  <title>SADHAM. | Creative Designer</title>
+  <meta name="description" content="Sadham — UI/UX Designer crafting intuitive digital products, interactive prototypes, and scalable design systems.">
+  <title>SADHAM. | UI/UX Designer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,150 +14,385 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="navbar">
-    <a href="#" class="logo">SADHAM<span>.</span></a>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="perspective-grid"></div>
+  </div>
 
-    <button class="menu-toggle" aria-label="Toggle navigation"
-      aria-expanded="false">☰</button>
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <a href="#home" class="logo">SADHAM<span>.</span></a>
 
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#work">Case Studies</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
+    <!-- HERO -->
     <section class="hero" id="home">
-      <p class="eyebrow">INDEPENDENT CREATIVE DESIGNER · INDIA</p>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>UI/UX DESIGNER · INDIA · AVAILABLE FOR WORK</span>
+          </div>
 
-      <h1>
-        I CREATE DIGITAL<br>
-        EXPERIENCES &<br>
-        <span>VISUAL STORIES.</span>
-      </h1>
+          <h1>
+            CRAFTING<br>
+            <span class="gradient-text">NEXT-GEN</span><br>
+            USER EXPERIENCES.
+          </h1>
 
-      <p class="hero-description">
-        I'm Sadham, a UI/UX and Graphic Designer
-        passionate about creating meaningful,
-        functional and visually engaging designs.
-      </p>
+          <p class="hero-description">
+            I'm Sadham, a UI/UX Designer turning complex workflows into
+            clean, human-centered mobile apps and web interfaces—backed by
+            user research, interactive Figma prototypes, and design systems.
+          </p>
 
-      <div class="hero-buttons">
-        <a href="#work" class="button-primary">Explore my work ↗</a>
-        <a href="#contact" class="button-secondary">Get in touch ↗</a>
-      </div>
+          <div class="hero-buttons">
+            <a href="#work" class="button-primary magnetic">Explore Case Studies ↓</a>
+            <a href="#contact" class="button-secondary magnetic">Get in Touch ↗</a>
+          </div>
 
-      <div class="hero-art">
-        <div class="art-circle"></div>
-        <div class="art-square"></div>
-        <p>CREATIVITY<br>MEETS FUNCTION.</p>
-      </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">UX → UI</span>
+              <span class="metric-label">End-to-End Product Flow</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">Figma</span>
+              <span class="metric-label">Interactive Prototypes</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">WCAG</span>
+              <span class="metric-label">Accessible Interfaces</span>
+            </div>
+          </div>
+        </div>
 
-      <div class="hero-footer">
-        <span>UI/UX DESIGN</span>
-        <span>GRAPHIC DESIGN</span>
-        <span>© 2026 SADHAM</span>
+        <!-- INTERACTIVE UI/UX INSPECTOR WIDGET -->
+        <div class="hero-inspector" aria-label="Interactive UI/UX prototype preview">
+          <div class="inspector-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="inspector-title">UX_PROTOTYPE.fig</span>
+            <div class="mode-switch" role="group" aria-label="Toggle wireframe or high-fidelity view">
+              <button type="button" class="mode-btn active" data-mode="hifi">Hi-Fi UI</button>
+              <button type="button" class="mode-btn" data-mode="wireframe">Wireframe</button>
+            </div>
+          </div>
+
+          <div class="inspector-canvas" id="inspectorCanvas" data-mode="hifi">
+            <div class="preview-card-top">
+              <div class="preview-avatar"></div>
+              <div class="preview-meta">
+                <span class="preview-tag">MOBILE UX · CASE STUDY</span>
+                <strong>Quick Care Booking Flow</strong>
+              </div>
+              <span class="preview-badge">98% Task Ease</span>
+            </div>
+
+            <div class="preview-flow">
+              <div class="flow-node">
+                <span class="flow-step">01</span>
+                <span>Discover</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-node">
+                <span class="flow-step">02</span>
+                <span>Wireframe</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-node active-node">
+                <span class="flow-step">03</span>
+                <span>Prototype</span>
+              </div>
+            </div>
+
+            <div class="preview-bars">
+              <div class="bar-row">
+                <span>Usability</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
+              </div>
+              <div class="bar-row">
+                <span>Clarity</span>
+                <div class="bar-track"><div class="bar-fill cyan" style="width: 90%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- SELECTED WORK / CASE STUDIES -->
     <section class="section" id="work">
-      <p class="eyebrow">01 / SELECTED WORK</p>
-      <h2>Ideas into design.</h2>
-      <p class="section-description">
-        A collection of digital experiences and visual creations.
-      </p>
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">01 / SELECTED CASE STUDIES</p>
+          <h2>Ideas engineered into interfaces.</h2>
+        </div>
+        <p class="section-description">
+          Real-world UI/UX case studies covering user research, information
+          architecture, wireframing, and high-fidelity prototyping.
+        </p>
+      </div>
 
       <div class="project-grid">
-        <article class="project-card">
-          <div class="project-visual visual-one">
-            <span>01</span>
-            <h3>UI/UX<br>DESIGN</h3>
+        <article class="project-card tilt-card">
+          <a
+            href="https://www.behance.net/gallery/219470695/QUICK-CARE-ONLINE-APPOINTMENT-APPLICATION"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+            aria-label="View Quick Care Online Appointment Application case study on Behance">
+            <div class="project-visual visual-one">
+              <span class="project-index">01 · HEALTHCARE UX</span>
+              <div class="project-visual-title">
+                <h3>QUICK<br>CARE</h3>
+                <p>ONLINE APPOINTMENT APP</p>
+              </div>
+              <span class="view-project">VIEW CASE STUDY ↗</span>
+            </div>
+          </a>
+
+          <div class="project-body">
+            <div class="project-tags">
+              <span>UX Research</span>
+              <span>User Flow</span>
+              <span>Mobile UI</span>
+              <span>Figma</span>
+            </div>
+            <h3>Quick Care — Online Appointment Application</h3>
+            <p class="project-summary">
+              Streamlined healthcare booking experience designed to reduce
+              appointment friction with clear doctor discovery, slot selection,
+              and accessible patient onboarding.
+            </p>
           </div>
-          <h3>Mobile App Design</h3>
-          <p>Digital experiences · User interface</p>
         </article>
 
-        <article class="project-card">
-          <div class="project-visual visual-two">
-            <span>02</span>
-            <h3>GRAPHIC<br>DESIGN</h3>
+        <article class="project-card tilt-card">
+          <a
+            href="https://www.behance.net/gallery/218668835/GYM-SHARK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+            aria-label="View Gym Shark Fitness Application case study on Behance">
+            <div class="project-visual visual-two">
+              <span class="project-index">02 · FITNESS &amp; LIFESTYLE</span>
+              <div class="project-visual-title">
+                <h3>GYM<br>SHARK</h3>
+                <p>FITNESS APPLICATION</p>
+              </div>
+              <span class="view-project">VIEW CASE STUDY ↗</span>
+            </div>
+          </a>
+
+          <div class="project-body">
+            <div class="project-tags">
+              <span>UI/UX Design</span>
+              <span>Wireframing</span>
+              <span>Prototyping</span>
+              <span>Figma</span>
+            </div>
+            <h3>Gym Shark — Fitness Application</h3>
+            <p class="project-summary">
+              High-energy workout and fitness tracking mobile app focused on
+              motivating daily consistency, intuitive workout navigation, and
+              clean progress visibility.
+            </p>
           </div>
-          <h3>Poster & Branding</h3>
-          <p>Visual identity · Creative design</p>
         </article>
       </div>
     </section>
 
-<div class="project-grid">
-  <article class="project-card">
-    <a
-      href="https://www.behance.net/gallery/219470695/QUICK-CARE-ONLINE-APPOINTMENT-APPLICATION"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="project-link">
-      <div class="project-visual visual-one">
-        <h3>QUICK<br>CARE</h3>
-        <p>ONLINE APPOINTMENT APP</p>
-        <span class="view-project">VIEW PROJECT ↗</span>
-      </div>
-    </a>
-
-    <h3>Quick Care — Appointment Application</h3>
-    <p>UI/UX Design · Mobile Application · Figma</p>
-  </article>
-
-  <article class="project-card">
-    <a
-      href="https://www.behance.net/gallery/218668835/GYM-SHARK"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="project-link">
-      <div class="project-visual visual-two">
-        <h3>GYM<br>SHARK</h3>
-        <p>FITNESS APPLICATION</p>
-        <span class="view-project">VIEW PROJECT ↗</span>
-      </div>
-    </a>
-
-    <h3>Gym Shark — Fitness Application</h3>
-    <p>UI/UX Design · Mobile Application · Figma</p>
-  </article>
-
-</div>
-
-
-    <!-- ABOUT -->
-    <section class="section about" id="about">
-      <p class="eyebrow">02 / ABOUT ME</p>
-      <h2>Design with purpose.</h2>
-      <p>
-        I'm Sadham, a creative designer interested in
-        UI/UX and Graphic Design. I enjoy transforming
-        ideas into meaningful digital experiences and
-        attractive visual designs.
+    <!-- UX PROCESS -->
+    <section class="section" id="process">
+      <p class="eyebrow">02 / DESIGN PROCESS</p>
+      <h2>How I solve product problems.</h2>
+      <p class="section-description">
+        A structured, user-centered workflow balancing human empathy with business goals.
       </p>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <h3>Discover &amp; Research</h3>
+          <p>Uncover user pain points, business objectives, and competitor gaps to frame the right problem.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <h3>Define &amp; Architecture</h3>
+          <p>Map intuitive user flows, sitemaps, and clear task hierarchies before moving to visuals.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <h3>Wireframe &amp; Prototype</h3>
+          <p>Iterate from low-fidelity wireframes to interactive Figma prototypes for early validation.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">04</span>
+          <h3>Visual UI &amp; Handoff</h3>
+          <p>Deliver accessible typography, color tokens, and reusable components ready for engineering.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section class="section about" id="about">
+      <div class="about-grid">
+        <div class="about-intro">
+          <p class="eyebrow">03 / ABOUT ME</p>
+          <h2>Empathy-driven design with visual precision.</h2>
+          <p>
+            I'm Sadham, a UI/UX Designer with a strong foundation in visual and
+            graphic design. I believe great digital products feel effortless—when
+            every screen has a clear purpose, every action is predictable, and
+            the interface gets out of the user's way.
+          </p>
+          <p>
+            From zero-to-one mobile apps to refining existing user journeys, I
+            focus on usability, accessibility, and scalable component systems.
+          </p>
+        </div>
+
+        <div class="skills-panel">
+          <div class="skill-group">
+            <h3>UX Capabilities</h3>
+            <div class="skill-pills">
+              <span>User Research</span>
+              <span>Information Architecture</span>
+              <span>User Flows</span>
+              <span>Wireframing</span>
+              <span>Usability Testing</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>UI &amp; Systems</h3>
+            <div class="skill-pills">
+              <span>Mobile App Design</span>
+              <span>Responsive Web</span>
+              <span>Design Systems</span>
+              <span>Interactive Prototyping</span>
+              <span>Visual Identity</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <div class="skill-pills">
+              <span>Figma</span>
+              <span>FigJam</span>
+              <span>Adobe Photoshop</span>
+              <span>Adobe Illustrator</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <p class="eyebrow">03 / GET IN TOUCH</p>
-      <h2>Let's create<br>something meaningful.</h2>
-      <a href="mailto:yourmail@example.com" class="button-primary">
-        Contact me ↗
-      </a>
+      <div class="contact-box">
+        <p class="eyebrow">04 / GET IN TOUCH</p>
+        <h2>Let's build something<br><span class="gradient-text">users love.</span></h2>
+        <p class="section-description">
+          Open to full-time UI/UX roles, product design collaborations, and freelance projects.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:sadhamg1999@gmail.com" class="button-primary magnetic">
+            Email: sadhamg1999@gmail.com ↗
+          </a>
+          <button
+            type="button"
+            class="button-secondary"
+            id="openContactModal">
+            View Contact Card
+          </button>
+        </div>
+
+        <div class="contact-quick">
+          <div class="contact-item">
+            <span class="contact-label">EMAIL</span>
+            <div class="contact-value-row">
+              <a href="mailto:sadhamg1999@gmail.com">sadhamg1999@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="sadhamg1999@gmail.com" aria-label="Copy email address">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-label">PHONE</span>
+            <div class="contact-value-row">
+              <a href="tel:8825902215">+91 8825902215</a>
+              <button type="button" class="copy-btn" data-copy="8825902215" aria-label="Copy phone number">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dialog id="contactPopup" aria-labelledby="contactDialogTitle">
+        <div class="dialog-header">
+          <h3 id="contactDialogTitle">Contact Sadham</h3>
+          <button type="button" class="dialog-close" id="closeContactModal" aria-label="Close contact dialog">✕</button>
+        </div>
+        <p class="dialog-subtitle">Reach out directly via phone or email—I typically respond within 24 hours.</p>
+
+        <div class="dialog-links">
+          <div class="dialog-row">
+            <span>Email</span>
+            <a href="mailto:sadhamg1999@gmail.com">sadhamg1999@gmail.com</a>
+          </div>
+          <div class="dialog-row">
+            <span>Phone</span>
+            <a href="tel:8825902215">+91 8825902215</a>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <a href="mailto:sadhamg1999@gmail.com" class="button-primary">Send an Email ↗</a>
+          <button type="button" class="button-secondary" id="closeContactModalBtn">Close</button>
+        </div>
+      </dialog>
     </section>
 
   </main>
 
   <footer>
-    <a href="#" class="logo">SADHAM<span>.</span></a>
-    <p>© 2026 SADHAM. All rights reserved.</p>
+    <a href="#top" class="logo">SADHAM<span>.</span></a>
+    <p>© 2026 SADHAM. UI/UX Designer.</p>
+    <a href="#top" class="back-to-top">Back to top ↑</a>
   </footer>
 
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <span class="cursor-arrow">↗</span>
+    </div>
+    <div class="cursor-dot"></div>
+  </div>
+
+  <script src="splash-cursor.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
