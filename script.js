@@ -130,6 +130,38 @@ if (!prefersReducedMotion && hasFinePointer) {
       btn.style.transform = "";
     });
   });
+
+  /* IMAGE MOUSE-MOVE PARALLAX MOTION */
+
+  const attachImageMotion = (container, imgSelector, options = {}) => {
+    const { tilt = 6, shift = 14, scale = 1.06, enableTilt = true } = options;
+    const img = container.querySelector(imgSelector);
+    if (!img) return;
+
+    container.addEventListener("mousemove", (event) => {
+      const rect = container.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+      if (enableTilt) {
+        container.style.transform = `perspective(900px) rotateX(${(-y * tilt).toFixed(2)}deg) rotateY(${(x * tilt).toFixed(2)}deg)`;
+      }
+      img.style.transform = `translate3d(${(-x * shift).toFixed(1)}px, ${(-y * shift).toFixed(1)}px, 0) scale(${scale})`;
+    });
+
+    container.addEventListener("mouseleave", () => {
+      if (enableTilt) container.style.transform = "";
+      img.style.transform = "";
+    });
+  };
+
+  document.querySelectorAll(".portrait-frame").forEach((frame) => {
+    attachImageMotion(frame, "img", { tilt: 8, shift: 16, scale: 1.06, enableTilt: true });
+  });
+
+  document.querySelectorAll(".project-cover-wrap").forEach((wrap) => {
+    attachImageMotion(wrap, ".project-cover", { shift: 12, scale: 1.06, enableTilt: false });
+  });
 }
 
 /* CUSTOM CURSOR FOLLOWER */
