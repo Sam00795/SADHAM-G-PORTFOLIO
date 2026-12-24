@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sadham — UI/UX Designer crafting intuitive digital products, interactive prototypes, and scalable design systems.">
-  <title>SADHAM. | UI/UX Designer</title>
+  <title>SADHAM G. | UI/UX Designer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +13,22 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="navbar" id="top">
+  <!-- Ambient pointer spotlight & background glow -->
+  <div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Interactive Network Background (Yoki-style mouse-move arrows) -->
+  <canvas class="bg-network-canvas" id="bgNetworkCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
     <div class="nav-inner">
-      <a href="#home" class="logo">SADHAM<span>.</span></a>
+      <a href="#home" class="logo">
+        <span class="logo-name">SADHAM G<span class="logo-dot">.</span></span>
+        <span class="logo-role">UI/UX DESIGNER</span>
+      </a>
 
       <button
         type="button"
@@ -30,11 +40,17 @@
       </button>
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-        <a href="#home">Home</a>
+        <a href="#top">Home</a>
         <a href="#about">About</a>
-        <a href="#process">Process</a>
-        <a href="#work">Case Studies</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Dark Mode">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label" id="themeLabel">Dark Mode</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -83,54 +99,76 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE UI/UX INSPECTOR WIDGET -->
-        <div class="hero-inspector" aria-label="Interactive UI/UX prototype preview">
-          <div class="inspector-header">
+        <!-- INTERACTIVE UI/UX DESIGN STUDIO WIDGET -->
+        <div class="hero-studio" aria-label="Interactive UI/UX design studio preview">
+          <div class="studio-topbar">
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span class="inspector-title">UX_PROTOTYPE.fig</span>
-            <div class="mode-switch" role="group" aria-label="Toggle wireframe or high-fidelity view">
-              <button type="button" class="mode-btn active" data-mode="hifi">Hi-Fi UI</button>
-              <button type="button" class="mode-btn" data-mode="wireframe">Wireframe</button>
+            <span class="studio-title">DESIGN_STUDIO.ui</span>
+            <div class="mode-switch" role="group" aria-label="Toggle design studio view">
+              <button type="button" class="mode-btn active" data-mode="hifi">Hi-Fi</button>
+              <button type="button" class="mode-btn" data-mode="wireframe">Wire</button>
+              <button type="button" class="mode-btn" data-mode="tokens">Tokens</button>
             </div>
           </div>
 
-          <div class="inspector-canvas" id="inspectorCanvas" data-mode="hifi">
-            <div class="preview-card-top">
-              <div class="preview-avatar"></div>
-              <div class="preview-meta">
-                <span class="preview-tag">MOBILE UX · CASE STUDY</span>
-                <strong>Quick Care Booking Flow</strong>
+          <div class="studio-stage" id="inspectorCanvas" data-mode="hifi" data-accent="emerald">
+            <span class="studio-float studio-float-top" aria-hidden="true">✦ Auto-Layout · 8pt Grid</span>
+            <span class="studio-float studio-float-bottom" aria-hidden="true">✓ WCAG AA+</span>
+
+            <div class="studio-phone">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-header">
+                <span class="phone-chip" id="phoneChip">QUICK CARE</span>
+                <span class="phone-dot"></span>
               </div>
-              <span class="preview-badge">98% Task Ease</span>
+              <div class="phone-hero-card">
+                <div class="phone-avatar"></div>
+                <div class="phone-copy">
+                  <strong id="phoneTitle">Quick Care</strong>
+                  <span id="phoneSub">Instant Slot Booking</span>
+                </div>
+              </div>
+              <div class="phone-stats">
+                <div class="p-stat">
+                  <strong id="phoneStat1Val">98%</strong>
+                  <span id="phoneStat1Label">Task Ease</span>
+                </div>
+                <div class="p-stat">
+                  <strong id="phoneStat2Val">1.4s</strong>
+                  <span id="phoneStat2Label">Avg. Flow</span>
+                </div>
+              </div>
+              <div class="phone-cta" id="phoneCta">Confirm Appointment →</div>
             </div>
 
-            <div class="preview-flow">
-              <div class="flow-node">
-                <span class="flow-step">01</span>
-                <span>Discover</span>
+            <div class="studio-inspector-col">
+              <div class="token-panel">
+                <span class="panel-label">ACCENT TOKEN</span>
+                <div class="swatch-row" role="group" aria-label="Switch case study preview theme">
+                  <button type="button" class="swatch-btn active" data-accent="emerald" title="Quick Care — Emerald Green" aria-label="Quick Care green theme" style="--sw: #10B981;"></button>
+                  <button type="button" class="swatch-btn" data-accent="sky" title="Gym Shark — Athletic Blue" aria-label="Gym Shark blue theme" style="--sw: #3B82F6;"></button>
+                  <button type="button" class="swatch-btn" data-accent="orange" title="Rento Pay — Vibrant Orange" aria-label="Rento Pay orange theme" style="--sw: #F97316;"></button>
+                  <button type="button" class="swatch-btn" data-accent="violet" title="Design System — Violet" aria-label="Design System violet theme" style="--sw: #A78BFA;"></button>
+                </div>
               </div>
-              <span class="flow-arrow" aria-hidden="true">→</span>
-              <div class="flow-node">
-                <span class="flow-step">02</span>
-                <span>Wireframe</span>
-              </div>
-              <span class="flow-arrow" aria-hidden="true">→</span>
-              <div class="flow-node active-node">
-                <span class="flow-step">03</span>
-                <span>Prototype</span>
-              </div>
-            </div>
 
-            <div class="preview-bars">
-              <div class="bar-row">
-                <span>Usability</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
+              <div class="type-panel">
+                <span class="panel-label">TYPOGRAPHY</span>
+                <div class="type-sample">
+                  <span class="type-aa">Aa</span>
+                  <div class="type-meta">
+                    <strong>Poppins</strong>
+                    <span>Display · 600 / 700</span>
+                  </div>
+                </div>
               </div>
-              <div class="bar-row">
-                <span>Clarity</span>
-                <div class="bar-track"><div class="bar-fill cyan" style="width: 90%;"></div></div>
+
+              <div class="token-code">
+                <span>--radius: <strong>16px</strong></span>
+                <span>--grid: <strong>8pt</strong></span>
+                <span>--contrast: <strong>7.2:1</strong></span>
               </div>
             </div>
           </div>
@@ -142,11 +180,16 @@
     <section class="section about" id="about">
       <div class="about-grid">
         <div class="about-portrait">
+          <div class="portrait-halo" aria-hidden="true"></div>
           <div class="portrait-frame">
             <img
               src="assets/sadham-portrait.jpg"
               alt="Sadham — UI/UX Designer studio portrait"
               loading="lazy">
+          </div>
+          <div class="portrait-caption">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span><strong>Sadham G.</strong> · UI/UX Designer</span>
           </div>
         </div>
 
@@ -166,241 +209,447 @@
             </p>
           </div>
 
-          <div class="skills-panel">
-            <div class="skill-group">
-              <h3>UX Capabilities</h3>
-              <div class="skill-pills">
-                <span>User Research</span>
-                <span>Information Architecture</span>
-                <span>User Flows</span>
-                <span>Wireframing</span>
-                <span>Usability Testing</span>
-              </div>
+          <div class="about-facts">
+            <div class="fact-item">
+              <span class="fact-label">BASED IN</span>
+              <strong>Dharmapuri, India</strong>
             </div>
-
-            <div class="skill-group">
-              <h3>UI &amp; Systems</h3>
-              <div class="skill-pills">
-                <span>Mobile App Design</span>
-                <span>Responsive Web</span>
-                <span>Design Systems</span>
-                <span>Interactive Prototyping</span>
-                <span>Visual Identity</span>
-              </div>
+            <div class="fact-item">
+              <span class="fact-label">FOCUS</span>
+              <strong>Web, Android &amp; Mobile UI/UX</strong>
             </div>
-
-            <div class="skill-group">
-              <h3>Tools</h3>
-              <div class="skill-pills">
-                <span>Figma</span>
-                <span>FigJam</span>
-                <span>Adobe Photoshop</span>
-                <span>Adobe Illustrator</span>
-              </div>
+            <div class="fact-item">
+              <span class="fact-label">LANGUAGES</span>
+              <strong>English · Tamil · Hindi</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <p class="eyebrow">02 / EXPERIENCE</p>
+      <h2>Hands-on design experience.</h2>
+
+      <div class="editorial-rows">
+        <article class="editorial-row">
+          <div class="row-when">
+            <span class="row-date">Oct 2026 — Dec 2026</span>
+            <span class="row-meta">3 Months</span>
+          </div>
+          <div class="row-main">
+            <h3>Web &amp; UI/UX Designer <span class="role-at">@ Templeint Labs</span></h3>
+            <ul class="exp-points">
+              <li>Designed and built the <strong>Petty Cash</strong> website with a clean, easy-to-use layout for tracking expenses and daily cash flow.</li>
+              <li>Crafted clear typography, balanced color contrast, and responsive web screens focused on usability.</li>
+              <li>Learned and worked with <strong>Canva</strong> to create polished visual designs, banners, and presentation graphics.</li>
+              <li>Refined navigation, form clarity, and consistent UI styling to deliver a smooth user experience.</li>
+            </ul>
+            <div class="project-tags">
+              <span>Petty Cash Website</span>
+              <span>Web Design</span>
+              <span>UI/UX</span>
+              <span>Canva</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-row">
+          <div class="row-when">
+            <span class="row-date">Sep 2024</span>
+            <span class="row-meta">3 Months Internship</span>
+          </div>
+          <div class="row-main">
+            <h3>UI/UX &amp; Graphic Design Intern <span class="role-at">@ Duzhine IT Solutions</span></h3>
+            <p>
+              Focused on font customization, job posters, redesigning brand materials,
+              and strengthening brand communication. Created modern, visually appealing
+              designs that improved readability and audience engagement across both
+              digital and print media.
+            </p>
+            <div class="project-tags">
+              <span>Font Customization</span>
+              <span>Brand Redesign</span>
+              <span>Digital &amp; Print</span>
+              <span>Typography</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- UX PROCESS -->
     <section class="section" id="process">
-      <p class="eyebrow">02 / DESIGN PROCESS</p>
+      <p class="eyebrow">03 / DESIGN PROCESS</p>
       <h2>How I solve product problems.</h2>
       <p class="section-description">
         A structured, user-centered workflow balancing human empathy with business goals.
       </p>
 
-      <div class="process-grid">
+      <div class="process-timeline">
+        <div class="process-rail" aria-hidden="true"></div>
         <div class="process-step">
-          <span class="step-num">01</span>
+          <span class="step-watermark" aria-hidden="true">01</span>
+          <div class="step-node"><span>01</span></div>
           <h3>Discover &amp; Research</h3>
           <p>Uncover user pain points, business objectives, and competitor gaps to frame the right problem.</p>
         </div>
         <div class="process-step">
-          <span class="step-num">02</span>
+          <span class="step-watermark" aria-hidden="true">02</span>
+          <div class="step-node"><span>02</span></div>
           <h3>Define &amp; Architecture</h3>
           <p>Map intuitive user flows, sitemaps, and clear task hierarchies before moving to visuals.</p>
         </div>
         <div class="process-step">
-          <span class="step-num">03</span>
+          <span class="step-watermark" aria-hidden="true">03</span>
+          <div class="step-node"><span>03</span></div>
           <h3>Wireframe &amp; Prototype</h3>
           <p>Iterate from low-fidelity wireframes to interactive Figma prototypes for early validation.</p>
         </div>
         <div class="process-step">
-          <span class="step-num">04</span>
+          <span class="step-watermark" aria-hidden="true">04</span>
+          <div class="step-node"><span>04</span></div>
           <h3>Visual UI &amp; Handoff</h3>
           <p>Deliver accessible typography, color tokens, and reusable components ready for engineering.</p>
         </div>
       </div>
     </section>
 
-    <!-- SELECTED WORK / CASE STUDIES -->
+    <!-- SELECTED WORK / CASE STUDIES (STACKED SLIDING DECK) -->
     <section class="section" id="work">
       <div class="section-header">
         <div>
-          <p class="eyebrow">03 / SELECTED CASE STUDIES</p>
+          <p class="eyebrow">04 / SELECTED CASE STUDIES</p>
           <h2>Ideas engineered into interfaces.</h2>
         </div>
         <p class="section-description">
-          Real-world UI/UX case studies covering user research, information
-          architecture, wireframing, and high-fidelity prototyping.
+          Slide through real-world UI/UX case studies covering user research,
+          wireframing, and high-fidelity prototyping.
         </p>
       </div>
 
-      <div class="project-grid">
-        <article class="project-card tilt-card">
+      <div class="deck-toolbar">
+        <div class="deck-tabs" role="tablist" aria-label="Select case study">
+          <button type="button" class="deck-tab active" data-slide="0" role="tab" aria-selected="true">01 · Quick Care</button>
+          <button type="button" class="deck-tab" data-slide="1" role="tab" aria-selected="false">02 · Gym Shark</button>
+          <button type="button" class="deck-tab" data-slide="2" role="tab" aria-selected="false">03 · Rento Pay</button>
+        </div>
+
+        <div class="deck-controls">
+          <button type="button" class="deck-arrow" id="deckPrev" aria-label="Previous case study">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <span class="deck-counter" id="deckCounter">01 / 03</span>
+          <button type="button" class="deck-arrow" id="deckNext" aria-label="Next case study">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="case-deck" id="caseDeck">
+        <article class="case-slide project-card is-active" data-index="0">
           <a
             href="https://www.behance.net/gallery/219470695/QUICK-CARE-ONLINE-APPOINTMENT-APPLICATION"
             target="_blank"
             rel="noopener noreferrer"
-            class="project-link"
+            class="slide-visual visual-one"
             aria-label="View Quick Care Online Appointment Application case study on Behance">
-            <div class="project-visual visual-one has-cover">
-              <div class="project-visual-bar">
-                <span class="project-index">01 · HEALTHCARE UX</span>
-                <span class="view-project">VIEW CASE STUDY ↗</span>
-              </div>
-              <div class="project-cover-wrap">
-                <img
-                  src="assets/quick-care-cover.png"
-                  alt="Quick Care Online Appointment App UI showcase"
-                  class="project-cover"
-                  loading="lazy">
-              </div>
-            </div>
+            <img
+              src="assets/quick-care-cover.png"
+              alt="Quick Care Online Appointment App UI showcase"
+              class="slide-cover"
+              loading="lazy">
           </a>
 
-          <div class="project-body">
-            <div class="project-tags">
-              <span>UX Research</span>
-              <span>User Flow</span>
-              <span>Mobile UI</span>
-              <span>Figma</span>
-            </div>
+          <div class="slide-body">
+            <span class="slide-index">01 · HEALTHCARE UX</span>
             <h3>Quick Care — Online Appointment Application</h3>
             <p class="project-summary">
               Streamlined healthcare booking experience designed to reduce
               appointment friction with clear doctor discovery, slot selection,
               and accessible patient onboarding.
             </p>
+            <div class="project-tags">
+              <span>UX Research</span>
+              <span>User Flow</span>
+              <span>Mobile UI</span>
+              <span>Figma</span>
+            </div>
+            <a
+              href="https://www.behance.net/gallery/219470695/QUICK-CARE-ONLINE-APPOINTMENT-APPLICATION"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slide-cta">
+              View Case Study on Behance ↗
+            </a>
           </div>
         </article>
 
-        <article class="project-card tilt-card">
+        <article class="case-slide project-card is-next" data-index="1">
           <a
             href="https://www.behance.net/gallery/218668835/GYM-SHARK"
             target="_blank"
             rel="noopener noreferrer"
-            class="project-link"
+            class="slide-visual visual-two"
             aria-label="View Gym Shark Fitness Application case study on Behance">
-            <div class="project-visual visual-two has-cover">
-              <div class="project-visual-bar">
-                <span class="project-index">02 · FITNESS &amp; LIFESTYLE</span>
-                <span class="view-project">VIEW CASE STUDY ↗</span>
-              </div>
-              <div class="project-cover-wrap">
-                <img
-                  src="assets/gym-shark-cover.png"
-                  alt="Gym Shark Fitness Application UI showcase"
-                  class="project-cover"
-                  loading="lazy">
-              </div>
-            </div>
+            <img
+              src="assets/gym-shark-cover.png"
+              alt="Gym Shark Fitness Application UI showcase"
+              class="slide-cover"
+              loading="lazy">
           </a>
 
-          <div class="project-body">
-            <div class="project-tags">
-              <span>UI/UX Design</span>
-              <span>Wireframing</span>
-              <span>Prototyping</span>
-              <span>Figma</span>
-            </div>
+          <div class="slide-body">
+            <span class="slide-index">02 · FITNESS &amp; LIFESTYLE</span>
             <h3>Gym Shark — Fitness Application</h3>
             <p class="project-summary">
               High-energy workout and fitness tracking mobile app focused on
               motivating daily consistency, intuitive workout navigation, and
               clean progress visibility.
             </p>
+            <div class="project-tags">
+              <span>UI/UX Design</span>
+              <span>Wireframing</span>
+              <span>Prototyping</span>
+              <span>Figma</span>
+            </div>
+            <a
+              href="https://www.behance.net/gallery/218668835/GYM-SHARK"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slide-cta">
+              View Case Study on Behance ↗
+            </a>
           </div>
         </article>
 
-        <article class="project-card tilt-card">
+        <article class="case-slide project-card is-prev" data-index="2">
           <a
             href="https://www.behance.net/gallery/218167037/RENTO-PAY"
             target="_blank"
             rel="noopener noreferrer"
-            class="project-link"
+            class="slide-visual visual-three"
             aria-label="View Rento Pay Tech and Office Rental Application case study on Behance">
-            <div class="project-visual visual-three has-cover">
-              <div class="project-visual-bar">
-                <span class="project-index">03 · E-COMMERCE &amp; RENTAL UX</span>
-                <span class="view-project">VIEW CASE STUDY ↗</span>
-              </div>
-              <div class="project-cover-wrap">
-                <img
-                  src="assets/rento-pay-cover.jpg"
-                  alt="Rento Pay Tech and Office Rental Application UI showcase"
-                  class="project-cover"
-                  loading="lazy">
-              </div>
-            </div>
+            <img
+              src="assets/rento-pay-cover.jpg"
+              alt="Rento Pay Tech and Office Rental Application UI showcase"
+              class="slide-cover"
+              loading="lazy">
           </a>
 
-          <div class="project-body">
-            <div class="project-tags">
-              <span>UX Design</span>
-              <span>UI Design</span>
-              <span>Mobile App</span>
-              <span>Figma</span>
-            </div>
+          <div class="slide-body">
+            <span class="slide-index">03 · E-COMMERCE &amp; RENTAL UX</span>
             <h3>Rento Pay — Tech &amp; Office Rental Application</h3>
             <p class="project-summary">
               Mobile rental marketplace for laptops, computer accessories, and
               office furniture featuring category browsing, product discounts,
               and streamlined cart and rental checkout flows.
             </p>
+            <div class="project-tags">
+              <span>UX Design</span>
+              <span>UI Design</span>
+              <span>Mobile App</span>
+              <span>Figma</span>
+            </div>
+            <a
+              href="https://www.behance.net/gallery/218167037/RENTO-PAY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slide-cta">
+              View Case Study on Behance ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- CLEAN EDITORIAL MORE DESIGNS LIST -->
+      <div class="more-designs">
+        <div class="more-designs-head">
+          <span class="more-label">MORE VISUAL WORK</span>
+          <a
+            href="https://www.behance.net/sadhamsam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="more-head-link">
+            behance.net/sadhamsam ↗
+          </a>
+        </div>
+
+        <div class="more-designs-list">
+          <a
+            href="https://www.behance.net/sadhamsam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="more-row">
+            <span class="more-row-num">04</span>
+            <span class="more-row-title">Hot Coffee</span>
+            <span class="more-row-tag">Visual &amp; UI Design</span>
+            <span class="more-row-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href="https://www.behance.net/sadhamsam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="more-row">
+            <span class="more-row-num">05</span>
+            <span class="more-row-title">UI Explorations &amp; Concept Shots</span>
+            <span class="more-row-tag">Behance Archive</span>
+            <span class="more-row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLS (SEPARATED SECTION) -->
+    <section class="section" id="skills">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">05 / SKILLS &amp; TOOLS</p>
+          <h2>Capabilities &amp; design stack.</h2>
+        </div>
+        <p class="section-description">
+          Core UX methodologies, visual UI craft, and everyday design tools I use
+          to move from idea to developer-ready handoff.
+        </p>
+      </div>
+
+      <div class="skills-rows">
+        <div class="skill-row">
+          <div class="skill-row-head">
+            <h3>UI (User Interface)</h3>
+            <p class="skill-row-sub">What people see and interact with</p>
+          </div>
+          <div class="skill-pills">
+            <span>Typography &amp; Text Styles</span>
+            <span>Colors &amp; Contrast</span>
+            <span>Buttons, Links &amp; Icons</span>
+            <span>Page Layout &amp; Spacing</span>
+            <span>Images &amp; Visual Style</span>
+            <span>Menus, Forms &amp; Controls</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-row-head">
+            <h3>UX (User Experience)</h3>
+            <p class="skill-row-sub">How easy and useful it feels</p>
+          </div>
+          <div class="skill-pills">
+            <span>Clear Navigation</span>
+            <span>Easy-to-Understand Content</span>
+            <span>Simple Tasks &amp; Forms</span>
+            <span>Mobile Friendliness</span>
+            <span>Accessibility</span>
+            <span>Fast Loading &amp; Helpful Feedback</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-row-head">
+            <h3>Web &amp; Mobile</h3>
+            <p class="skill-row-sub">Apps &amp; responsive websites</p>
+          </div>
+          <div class="skill-pills">
+            <span>Website Development</span>
+            <span>Responsive Web Design</span>
+            <span>Android &amp; Mobile Apps</span>
+            <span>Landing Pages</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-row-head">
+            <h3>Design Tools</h3>
+            <p class="skill-row-sub">Everyday workflow &amp; handoff</p>
+          </div>
+          <div class="skill-pills skill-pills-tools">
+            <span>Figma</span>
+            <span>FigJam</span>
+            <span>Canva</span>
+            <span>Photoshop</span>
+            <span>Illustrator</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & COURSE -->
+    <section class="section" id="education">
+      <p class="eyebrow">06 / EDUCATION &amp; TRAINING</p>
+      <h2>Academic background &amp; certification.</h2>
+
+      <div class="editorial-rows">
+        <article class="editorial-row">
+          <div class="row-when">
+            <span class="row-date">2017 — 2020</span>
+            <span class="row-meta">Undergraduate</span>
+          </div>
+          <div class="row-main">
+            <h3>Bachelor of Computer Application (BCA)</h3>
+            <p class="edu-place">Bharathiar University · June 2017 – April 2020</p>
+          </div>
+        </article>
+
+        <article class="editorial-row">
+          <div class="row-when">
+            <span class="row-date">3 Months</span>
+            <span class="row-meta">Certification Course</span>
+          </div>
+          <div class="row-main">
+            <h3>UI/UX Design Course <span class="role-at">@ Greens Technology</span></h3>
+            <p>
+              Comprehensive 3-month UI/UX program focused on design principles,
+              user experience, eco-friendly design, user-centric interfaces, and
+              accessibility.
+            </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- CONTACT (OPEN EDITORIAL CTA STAGE) -->
     <section class="section contact" id="contact">
-      <div class="contact-box">
-        <p class="eyebrow">04 / GET IN TOUCH</p>
-        <h2>Let's build something<br><span class="gradient-text">users love.</span></h2>
-        <p class="section-description">
-          Open to full-time UI/UX roles, product design collaborations, and freelance projects.
-        </p>
-
-        <div class="contact-actions">
-          <a href="mailto:sadhamg1999@gmail.com" class="button-primary magnetic">
-            Email: sadhamg1999@gmail.com ↗
-          </a>
-          <button
-            type="button"
-            class="button-secondary"
-            id="openContactModal">
-            View Contact Card
-          </button>
+      <div class="contact-stage">
+        <div class="contact-stage-left">
+          <p class="eyebrow">07 / GET IN TOUCH</p>
+          <h2>Let's design something<br><span class="gradient-text">unforgettable.</span></h2>
+          <p class="section-description">
+            Open to full-time UI/UX roles, product design collaborations, and freelance projects.
+          </p>
+          <div class="contact-availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for new opportunities · Replies within 24h</span>
+          </div>
         </div>
 
-        <div class="contact-quick">
-          <div class="contact-item">
-            <span class="contact-label">EMAIL</span>
-            <div class="contact-value-row">
-              <a href="mailto:sadhamg1999@gmail.com">sadhamg1999@gmail.com</a>
+        <div class="contact-stage-right">
+          <div class="direct-link-row">
+            <span class="contact-label">DIRECT EMAIL</span>
+            <div class="direct-value">
+              <a href="mailto:sadhamg1999@gmail.com" class="big-email">sadhamg1999@gmail.com</a>
               <button type="button" class="copy-btn" data-copy="sadhamg1999@gmail.com" aria-label="Copy email address">Copy</button>
             </div>
           </div>
 
-          <div class="contact-item">
+          <div class="direct-link-row">
             <span class="contact-label">PHONE</span>
-            <div class="contact-value-row">
-              <a href="tel:8825902215">+91 8825902215</a>
+            <div class="direct-value">
+              <a href="tel:8825902215" class="big-phone">+91 8825902215</a>
               <button type="button" class="copy-btn" data-copy="8825902215" aria-label="Copy phone number">Copy</button>
             </div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:sadhamg1999@gmail.com" class="button-primary magnetic">Start a Conversation ↗</a>
+            <a href="https://www.linkedin.com/in/sadham-sam-7893b427a" target="_blank" rel="noopener noreferrer" class="button-secondary">LinkedIn ↗</a>
+            <a href="https://www.behance.net/sadhamsam" target="_blank" rel="noopener noreferrer" class="button-secondary">Behance ↗</a>
+            <button type="button" class="button-secondary" id="openContactModal">Contact Card</button>
           </div>
         </div>
       </div>
@@ -433,8 +682,8 @@
   </main>
 
   <footer>
-    <a href="#top" class="logo">SADHAM<span>.</span></a>
-    <p>© 2026 SADHAM. UI/UX Designer.</p>
+    <a href="#top" class="logo"><span class="logo-name">SADHAM G<span class="logo-dot">.</span></span></a>
+    <p>© 2026 SADHAM G. UI/UX Designer · <a href="https://www.behance.net/sadhamsam" target="_blank" rel="noopener noreferrer" class="footer-behance">Behance ↗</a></p>
     <a href="#top" class="back-to-top">Back to top ↑</a>
   </footer>
 
