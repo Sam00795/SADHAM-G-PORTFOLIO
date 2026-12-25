@@ -648,7 +648,7 @@ footer {
 .section {
   max-width: var(--container);
   margin: auto;
-  padding: 92px 40px;
+  padding: 46px 40px;
 }
 
 .eyebrow {
@@ -2289,7 +2289,7 @@ footer p,
 /* CLEAN EDITORIAL MORE DESIGNS LIST */
 
 .more-designs {
-  margin-top: 52px;
+  margin-top: 32px;
 }
 
 .more-designs-head {
@@ -2423,7 +2423,7 @@ footer p,
 }
 
 .editorial-rows {
-  margin-top: 34px;
+  margin-top: 22px;
   border-top: 1px solid var(--border);
 }
 
@@ -2431,7 +2431,7 @@ footer p,
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 32px;
-  padding: 28px 0;
+  padding: 20px 0;
   border-bottom: 1px solid var(--border);
   transition: background var(--transition);
 }
@@ -2518,7 +2518,7 @@ footer p,
 }
 
 .skills-rows {
-  margin-top: 36px;
+  margin-top: 24px;
   border-top: 1px solid var(--border);
 }
 
@@ -2527,7 +2527,7 @@ footer p,
   grid-template-columns: 200px 1fr;
   gap: 28px;
   align-items: center;
-  padding: 22px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -2570,7 +2570,7 @@ footer p,
 
 .contact-stage {
   border-top: 2px solid var(--emerald);
-  padding: 52px 0 16px;
+  padding: 36px 0 8px;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 56px;
